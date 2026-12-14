@@ -26,7 +26,7 @@ namespace karakterlanc
                 }
             }
             lista.Add((int)szamlalo);
-            Console.WriteLine(String.Join(" ",lista));
+            Console.WriteLine(lista.Max());
 
 
             Console.ReadKey();

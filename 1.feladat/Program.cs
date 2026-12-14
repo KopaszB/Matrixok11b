@@ -10,11 +10,19 @@ namespace _1.feladat
     {
         static void Main(string[] args)
         {
-            Console.Write("Add meg az nxn mátrix méretét: ");
-            //int n = int.Parse(Console.ReadLine());
-
             //biztonságos bekérés számadat esetén
-            int.TryParse(Console.ReadLine(), out int n);
+            bool valtas = true;
+            int n;
+            Console.Write("Add meg az nxn mátrix méretét: ");
+            valtas = int.TryParse(Console.ReadLine(), out n);
+            while (valtas==false)
+            {
+                Console.WriteLine("Hibás számadat!");
+                Console.Write("Add meg az nxn mátrix méretét: ");
+                valtas = int.TryParse(Console.ReadLine(), out n);
+            }
+        
+            //Console.WriteLine(valtas);
 
             int[,] matrix = new int[n,n];
             Random r = new Random();
@@ -31,6 +39,27 @@ namespace _1.feladat
                 sorOsszeg = 0;
                 Console.WriteLine();
             }
+
+            //átlóösszeg
+            int atloOsszeg = 0;
+            for (int i = 0; i < matrix.GetLength(0); i++)
+            {
+                atloOsszeg += matrix[i, i];
+            }
+            Console.WriteLine($"Az átlóban lévő elemek átlaga: {atloOsszeg / matrix.GetLength(0)}");
+
+            //int atloOsszeg = 0;
+            //for (int i = 0; i < matrix.GetLength(0); i++)
+            //{
+            //    for (int j = 0; j < matrix.GetLength(1); j++)
+            //    {
+            //        if (i==j)
+            //        {
+            //            atloOsszeg += matrix[i, j]; 
+            //        }
+            //    }
+            //}
+            //Console.WriteLine($"Az átlóban lévő elemek összege: {atloOsszeg}");
 
 
             Console.ReadKey();  
